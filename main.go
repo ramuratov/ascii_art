@@ -7,29 +7,28 @@ import (
 )
 
 func main() {
-	// ЧАСТЬ 1 работа с файлом
+	// 1 читаем файл
 	content, err := os.ReadFile("hello.txt")
 	if err != nil {
 		fmt.Println("Ошибка:", err)
 		return
 	}
-	// превращаем байты в строку
-	rawText := string(content)
+	// 2. превращаем в слайс строк
+	lines := strings.Split(string(content), "\n")
 
-	// режем на слайс строк
-	lines := strings.Split(rawText, "\n")
+	// 3. настраиваем окно вывода
+	start := 5  // указываем с какой строки начинаем
+	heigth := 4 // сколько строк подряд хотим напечатать
 
-	// ЧАСТЬ 2: Математика символов (новая)
-	myChar := 'A' // Используем одинарные кавычки для типа rune
+	fmt.Printf("--- Печатаем %d строки, начиная с индекса %d ---\n", heigth, start)
 
-	fmt.Printf("Работаем с символом: %c (код: %d)\n", myChar, myChar)
-	// представим что мы ищем индекс строки для буквы 'A'
-	// по формуле : (код-32)*9+1
-	startingLine := (int(myChar)-32)*9 + 1
-	fmt.Printf("В файле шрифта буква %c начинается на строке номер: %d\n", myChar, startingLine)
-
-	// проверим есть ли у нас столько строк в файле
-	if len(lines) > 0 {
-		fmt.Println("Всего строк в твоем файле hello.txt:", len(lines))
+	// 4. цикл который шагает по строкам
+	for i := 0; i < heigth; i++ {
+		// индекс текущей строки - это СТАРТ + ШАГ ЦИКЛА (i)
+		currentIndex := start + i
+		// проверка не выходим ли мы за пределы файла?
+		if currentIndex < len(lines) {
+			fmt.Println(lines[currentIndex])
+		}
 	}
 }
