@@ -7,7 +7,7 @@ import (
 )
 
 func main() {
-	// читаем файл
+	// ЧАСТЬ 1 работа с файлом
 	content, err := os.ReadFile("hello.txt")
 	if err != nil {
 		fmt.Println("Ошибка:", err)
@@ -19,13 +19,17 @@ func main() {
 	// режем на слайс строк
 	lines := strings.Split(rawText, "\n")
 
-	// экспериментируем со срезами (Slices)
-	// выводим строки со 2 по 3 (индекс 1 и 2)
-	if len(lines) >= 3 {
-		subset := lines[1:3]
-		fmt.Println("Вырезали строки с индексами 1 и 2:")
-		for i, v := range subset {
-			fmt.Printf("Элемент %d: %s\n", i, v)
-		}
+	// ЧАСТЬ 2: Математика символов (новая)
+	myChar := 'A' // Используем одинарные кавычки для типа rune
+
+	fmt.Printf("Работаем с символом: %c (код: %d)\n", myChar, myChar)
+	// представим что мы ищем индекс строки для буквы 'A'
+	// по формуле : (код-32)*9+1
+	startingLine := (int(myChar)-32)*9 + 1
+	fmt.Printf("В файле шрифта буква %c начинается на строке номер: %d\n", myChar, startingLine)
+
+	// проверим есть ли у нас столько строк в файле
+	if len(lines) > 0 {
+		fmt.Println("Всего строк в твоем файле hello.txt:", len(lines))
 	}
 }
