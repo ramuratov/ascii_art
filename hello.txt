@@ -1,0 +1,4 @@
+Line 1: ASCII
+Line 2: IS
+Line 3: COOl
+
