@@ -29,7 +29,7 @@ func main() {
 	// внешний цикл по словам (каждое слово с новой строки)
 	for _, word := range words {
 		// если слово пустое (значит был двойной \n\n), просто печатем пустую строку
-		if word == " " {
+		if word == "" {
 			fmt.Println()
 			continue
 		}
@@ -38,12 +38,14 @@ func main() {
 		for i := 0; i < 8; i++ {
 			// внутренний цикл 'char' перебирает буквы в моем слове
 			for _, char := range word {
+				displayChar := char
+
 				// проверка символа
-				if char < 32 || char > 126 {
-					continue
+				if displayChar < 32 || displayChar > 126 {
+					displayChar = '?'
 				}
 				// вычисляем индекс начала буквы
-				start := (int(char)-32)*9 + 1
+				start := GetIndex(displayChar)
 				if start+i < len(lines) {
 					fmt.Print(lines[start+i])
 				}
@@ -52,4 +54,7 @@ func main() {
 			fmt.Println()
 		}
 	}
+}
+func GetIndex(c rune) int {
+	return (int(c)-32)*9 + 1
 }
