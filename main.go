@@ -11,18 +11,26 @@ func main() {
 	if len(os.Args) < 2 {
 		return
 	}
+	banner := "standard" // по умолчанию
+	if len(os.Args) == 3 {
+		banner = os.Args[2] // если введели второй аргумент берем его
+	}
+	fileName := banner + ".txt"
+	fmt.Println("Использую шрифт:", fileName) // временная проверка
 	input := os.Args[1]
 	if input == "" {
 		return
 	}
 
-	// 2. читаем файл
-	content, err := os.ReadFile("standard.txt")
-	if err != nil {
-		fmt.Println("Error:", err)
+	// 2. читаем контент
+	content, err := os.ReadFile(fileName)
+	if err != nil { // если файла не существует, например опечатка в названии {
+		fmt.Println("Error: font '$s' not found\n", banner)
 		return
 	}
-	lines := strings.Split(string(content), "\n")
+	// ОЧИСТКА: Превращаем байты в строку и удаляем все \r (возврат каретки)
+	cleanContent := strings.ReplaceAll(string(content), "\r\n", "\n")
+	lines := strings.Split(cleanContent, "\n")
 	// разрезаем ввод на части по символу переноса строки
 	// важно в Go аргументы из терминала могут приходить как "\\n"
 	words := strings.Split(input, "\\n")
